@@ -1,4 +1,4 @@
-# Firewatcher — Week 2: Baseline and Change Detection
+# Firewatcher — Week 1:Hashing files in Python 
 
 Firewatcher is a beginner-friendly Python file integrity monitoring project. It uses file hashes to establish a trusted baseline and detect changes during later scans.
 
