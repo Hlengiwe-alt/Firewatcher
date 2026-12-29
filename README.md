@@ -100,7 +100,7 @@ The tests use pytest's `tmp_path` fixture, which gives each test its own tempora
 
 This is a learning project, not a production security product. The baseline JSON file should be protected from unauthorised modification in a real deployment. A person who can change both monitored files and the baseline could hide changes. This version reports file changes when the `check` command is run; it does not continuously monitor the folder in real time.
 
-## Week 2 learning outcomes
+## Week 1 learning outcomes
 
 - Recursively scanning folders and subfolders
 - Using dictionaries and sets to compare file snapshots
