@@ -1,45 +1,109 @@
-# FileWatch – File Integrity Monitor (Week 1)
+# Firewatcher — Week 2: Baseline and Change Detection
 
-## Project overview
-FileWatch is a beginner Python project that calculates a SHA-256 hash for every file in a local `test_folder`. A cryptographic hash acts like a digital fingerprint: if a file's contents change, its hash will normally change too.
+Firewatcher is a beginner-friendly Python file integrity monitoring project. It uses file hashes to establish a trusted baseline and detect changes during later scans.
 
-The script reads files in binary mode (`rb`) in 4096-byte chunks, so it can process different file types without loading an entire large file into memory. It also reports files that cannot be read instead of stopping the whole run.
+## What it detects
 
-## Files in this project
-- `filewatch.py` – the Python program.
-- `test_folder/` – five small sample text files for safe testing.
+- **Added:** a file exists in the current scan but not in the baseline.
+- **Modified:** a file exists in both scans, but its hash is different.
+- **Deleted:** a file exists in the baseline but not in the current scan.
 
-## Requirements
-- Python 3.8 or later.
-- No third-party packages are required.
+The project uses SHA-256 by default. It also supports SHA-1 as an optional demonstration. File paths are stored relative to the monitored folder, so the baseline does not depend on the folder's absolute location.
 
-## How to run using Python IDLE
-1. Extract the project folder if you downloaded it as a ZIP.
-2. Open Python IDLE.
-3. Choose **File → Open**, then open `filewatch.py` from this project folder.
-4. In the editor window, choose **Run → Run Module** (or press **F5**).
-5. The hashes for the files in `test_folder` will appear in the IDLE Shell.
+## Project structure
 
-## How to test whether a change affects a hash
-1. Run the program and note the hash shown for `file1.txt`.
-2. Open `test_folder/file1.txt` in Notepad.
-3. Change one character, save the file, and run `filewatch.py` again.
-4. Compare the new hash for `file1.txt` with the original. It should be different.
-5. Run the program again without changing any files. The hashes should remain the same.
-
-## Optional: choose the hash algorithm
-SHA-256 is used by default. The optional SHA-1 mode is included to demonstrate the difference between algorithms.
-
-From a terminal opened in this project folder, run:
-```bash
-python filewatch.py --algorithm sha256
-python filewatch.py --algorithm sha1
+```text
+Firewatcher/
+├── filewatch.py
+├── README.md
+├── baseline.json          # created when you run the baseline command
+├── test/                  # sample folder being monitored
+│   ├── file1.txt
+│   ├── file2.txt
+│   ├── file3.txt
+│   ├── file4.txt
+│   └── file5.txt
+└── tests/
+    └── test_filewatch.py
 ```
 
-SHA-256 is preferred because it has a much stronger security margin. SHA-1 has known collision weaknesses, meaning two different inputs can be made to produce the same hash. SHA-1 should not be used for modern security-sensitive integrity or digital-signature purposes.
+## Requirements
 
-## Ethics and legal use
-**Only use this tool on files and folders that you own or that you have explicit permission to test. Scanning or attacking systems you do not own or have written permission to test may be illegal. This project is configured to examine only the sample files in its own `test_folder`.**
+- Python 3.9 or newer
+- Pytest is needed only to run the automated tests
 
-## Limitations
-This Week 1 version calculates and displays hashes. To demonstrate a change, compare the output before and after editing a file. It does not yet keep a saved baseline or automatically alert when files are added, changed, or deleted; those are possible later enhancements.
+Install pytest:
+
+```bash
+python -m pip install pytest
+```
+
+## 1. Create a baseline
+
+From the project root, run:
+
+```bash
+python filewatch.py baseline
+```
+
+Firewatcher scans the `test` folder and its subfolders, hashes each file, and saves the path-to-hash dictionary in `baseline.json`.
+
+You can choose another monitored folder:
+
+```bash
+python filewatch.py baseline --folder test
+```
+
+## 2. Check for changes
+
+Run:
+
+```bash
+python filewatch.py check
+```
+
+Firewatcher compares the current scan with `baseline.json` and prints separate Added, Modified and Deleted sections.
+
+## 3. Test the change detection manually
+
+After creating the baseline:
+
+1. Add a new file inside `test`, for example `test/new-file.txt`.
+2. Edit one of the existing files, for example `test/file1.txt`.
+3. Delete another existing file, for example `test/file2.txt`.
+4. Run `python filewatch.py check`.
+5. Confirm that the three changes appear in their correct sections.
+
+To test subfolders, create a folder such as `test/documents` and add a file inside it. Subfolder files are included in the scan.
+
+To return to a clean demonstration state, restore the sample files and run the baseline command again.
+
+## 4. Run automated tests
+
+From the project root:
+
+```bash
+python -m pytest -v
+```
+
+The tests use pytest's `tmp_path` fixture, which gives each test its own temporary directory. They cover SHA-256 hashing, recursive folder scanning, saving and loading JSON, detecting added/modified/deleted files, unchanged folders, file edits, and a missing folder.
+
+## How it works
+
+1. `build_snapshot()` walks the monitored folder recursively using `Path.rglob()`.
+2. `hash_file()` calculates a SHA-256 digest for each file.
+3. `save_baseline()` stores the snapshot as JSON.
+4. `load_baseline()` reads the saved snapshot.
+5. `compare_snapshots()` uses set operations on dictionary keys to find added and deleted paths, then compares hashes for paths present in both snapshots.
+
+## Scope and limitations
+
+This is a learning project, not a production security product. The baseline JSON file should be protected from unauthorised modification in a real deployment. A person who can change both monitored files and the baseline could hide changes. This version reports file changes when the `check` command is run; it does not continuously monitor the folder in real time.
+
+## Week 2 learning outcomes
+
+- Recursively scanning folders and subfolders
+- Using dictionaries and sets to compare file snapshots
+- Saving and loading structured data with JSON
+- Detecting added, modified and deleted files
+- Writing automated tests with temporary folders

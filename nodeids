@@ -1,0 +1,9 @@
+[
+  "tests/test_filewatch.py::test_compare_detects_added_modified_and_deleted_files",
+  "tests/test_filewatch.py::test_editing_a_file_is_detected_as_modified",
+  "tests/test_filewatch.py::test_hash_file_returns_sha256_digest",
+  "tests/test_filewatch.py::test_missing_folder_raises_error",
+  "tests/test_filewatch.py::test_save_and_load_baseline",
+  "tests/test_filewatch.py::test_snapshot_includes_files_in_subfolders",
+  "tests/test_filewatch.py::test_unchanged_snapshot_reports_no_changes"
+]
