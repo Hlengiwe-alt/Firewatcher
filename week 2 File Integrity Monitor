@@ -1,0 +1,33 @@
+Week 2 - File Integrity Monitor
+Project Overview
+This project is part of my Cybersecurity Internship with Skillme.The objective of this project is to develop a Python-based File Integrity
+Monitor that detects changes made to files within a monitored directory.The program creates a snapshot of files,calculates their cryptographic
+hashes,and stores the results in a baseline JSON file.It can then compare a new snapshot against the saved baseline to identify changes.
+Project Objectives
+Walk through a directory and its subdirectories using Python.Calculate file hashes to monitor file integrity.Store file paths and their 
+corresponding hashes in a dictionary.Generate and save a baseline snapshot in baseline.json.
+Compare current file snapshots against the saved baseline.Identify added,modified and deleted files.
+Technologies used
+Python
+JSON 
+File handling
+Hashing
+Python standard libraries
+Key Features
+1.File Snapshot
+Scans the monitores directory and its subdirectories to collect file information and calculate hashes.
+2.Baseline Creation
+Saves the initial file snapshot into a JSON file called baseline.json.
+3.Change Detection
+Compares the current file snapshot with the saved baseline to identify changes.
+Project Structure
+The project includes Python source code,supporting test files,and documentation.
+Learning Outcomes
+Through this project,I developed practical experience with Python file hndling,directory traversal,hashing,JSON data storage,and file integrity
+monitoring.
+This project stregthened my understanding of how file integrity monitoring can help identify unauthorised changes to files and support
+cybersecurity practices.
+Internship:Skillme Cybersecurity Internship
+Project:Week 2 - File Integrity Monitor
+Developer:Hlengiwe Buthelezi
+
